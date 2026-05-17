@@ -22,6 +22,7 @@ $detiail->setTipoDoc('03')
     ->setMtoOperExoneradas(50)
     ->setMtoOperExportacion(10)
     ->setMtoOtrosCargos(21)
+    ->setPorcentajeIgv(18.0)
     ->setMtoIGV(3.6);
 
 $sum = new Summary();
@@ -45,8 +46,9 @@ if (!$res->isSuccess()) {
 
 /**@var $res \Greenter\Model\Response\SummaryResult*/
 $ticket = $res->getTicket();
-echo 'Ticket :<strong>' . $ticket .'</strong>';
 
+echo 'Ticket :<strong>' . $ticket .'</strong>';
+sleep(3);
 $res = $see->getStatus($ticket);
 if (!$res->isSuccess()) {
     echo $util->getErrorResponse($res->getError());

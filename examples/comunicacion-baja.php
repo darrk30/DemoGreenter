@@ -45,7 +45,7 @@ if (!$res->isSuccess()) {
 /**@var SummaryResult $res */
 $ticket = $res->getTicket();
 echo 'Ticket :<strong>' . $ticket .'</strong>';
-
+sleep(3);
 $res = $see->getStatus($ticket);
 if (!$res->isSuccess()) {
     echo $util->getErrorResponse($res->getError());

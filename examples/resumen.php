@@ -27,41 +27,7 @@ $detiail1->setTipoDoc('03')
     ->setMtoOperExoneradas(50)
     ->setMtoOperExportacion(10.555)
     ->setMtoOtrosCargos(21)
-    ->setMtoIGV(3.6);
-
-$detiail2 = new SummaryDetail();
-$detiail2->setTipoDoc('07')
-    ->setSerieNro('B001-4')
-    ->setDocReferencia((new Document())
-        ->setTipoDoc('03')
-        ->setNroDoc('0001-122'))
-    ->setEstado('1')
-    ->setClienteTipo('1')
-    ->setClienteNro('00000000')
-    ->setTotal(200)
-    ->setMtoOperGravadas(40)
-    ->setMtoOperExoneradas(30)
-    ->setMtoOperInafectas(120)
-    ->setMtoIGV(7.2)
-    ->setMtoISC(2.8);
-
-$detiail3 = new SummaryDetail();
-$detiail3->setTipoDoc('03')
-    ->setSerieNro('B001-2')
-    ->setEstado('1')
-    ->setClienteTipo('1')
-    ->setClienteNro('00000000')
-    ->setPercepcion((new SummaryPerception())
-        ->setCodReg('01')
-        ->setTasa(2.00)
-        ->setMtoBase(119.00)
-        ->setMto(2.38)
-        ->setMtoTotal(121.38))
-    ->setTotal(119)
-    ->setMtoOperGravadas(20)
-    ->setMtoOperInafectas(24.4)
-    ->setMtoOperExoneradas(50)
-    ->setMtoOtrosCargos(21)
+    ->setPorcentajeIgv(18.0)
     ->setMtoIGV(3.6);
 
 $sum = new Summary();
@@ -70,7 +36,7 @@ $sum->setFecGeneracion(new DateTime('-3days'))
     ->setFecResumen(new DateTime('-1days'))
     ->setCorrelativo('001')
     ->setCompany($util->shared->getCompany())
-    ->setDetails([$detiail1, $detiail2, $detiail3]);
+    ->setDetails([$detiail1]);
 
 // Envio a SUNAT.
 $see = $util->getSee(SunatEndpoints::FE_BETA);
@@ -86,7 +52,7 @@ if (!$res->isSuccess()) {
 /**@var $res SummaryResult*/
 $ticket = $res->getTicket();
 echo 'Ticket :<strong>' . $ticket .'</strong>';
-
+sleep(3);
 $res = $see->getStatus($ticket);
 if (!$res->isSuccess()) {
     echo $util->getErrorResponse($res->getError());

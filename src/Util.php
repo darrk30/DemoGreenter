@@ -43,7 +43,7 @@ final class Util
     {
         $see = new See();
         $see->setService($endpoint);
-//        $see->setCodeProvider(new XmlErrorCodeProvider());
+//      $see->setCodeProvider(new XmlErrorCodeProvider());
         $certificate = file_get_contents(__DIR__ . '/../resources/cert.pem');
         if ($certificate === false) {
             throw new Exception('No se pudo cargar el certificado');
@@ -55,7 +55,7 @@ final class Util
          * Usuario = MODDATOS
          * Clave   = moddatos
          */
-        $see->setClaveSOL('20123456789', 'MODDATOS', 'moddatos');
+        $see->setClaveSOL('20123456789', 'MODDATOS', 'MODDATOS');
         $see->setCachePath(__DIR__ . '/../cache');
 
         return $see;
